@@ -54,9 +54,14 @@ phase whose artifact is missing, then continue from the recorded next action.
    the user the failures; continue
    only on their direction, or with each failure explicitly accepted (in their words, in
    `STATE.md` and the {{PR_TERM}} description). `NOT CONFIGURED` → the manual gate below applies.
+   Where `TRACEABILITY_CHECK` is on, that run has a `traceability` line: acceptance criteria with
+   no test case, automated test cases with no test, spec files changed since the base, and
+   anything it could not check (`not checked:`, `not committed:`).
 6. **Review & security gate (parallel)** — Spawn the Reviewer and security scanner concurrently
    on the same diff; reviewer saves to `.ai/features/<slug>/review-report.md`, security saves to
    `.ai/features/<slug>/security-report.md`. CRITICAL findings block the commit step.
+   The reviewer reads the technical spec, `user-stories.md` and `test-specs.md` to review the diff
+   against (for an epic, each sub-feature's).
 7. **Document** — Update the relevant README/docs if the public behavior/API changed. Then record
    the release impact while it is fresh: write `.ai/features/<slug>/deploy-notes.md` from
    `.ai/templates/deploy-notes.md`, stamped with the **Fix version** from the spec's Source issue
@@ -84,6 +89,9 @@ phase whose artifact is missing, then continue from the recorded next action.
    report's section (the change id on its first line shows which code a run measured). If atomic commits were enabled,
    present the per-task commit list for confirmation instead of creating a single commit. CRITICAL
    security findings block this step either way. Include any changes under `.claude/agent-memory/` (what the reviewer and security scanner learned; project memory is shared with the team).
+   Where `TRACEABILITY_CHECK` is on, the gate result shown includes its `traceability` line: every
+   gap, every criterion accepted as `none` with its reason, any spec file changed since the
+   base, and every `not checked:`, `not committed:` and `orphan:` line.
 9. **Report** — Generate the {{PR_TERM}} description at `.ai/features/<slug>/pr-description.md`;
     summarize what was done, test results, and any follow-up items.
 

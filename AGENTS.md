@@ -101,6 +101,13 @@ another agent they do not exist, so treat the following as hard rules that you e
 - If `SUPPRESSION_CHECK` is not `off`, never add a lint suppression, coverage exclusion or
   skipped test, or delete or loosen an existing test, to get past a check (`SUPPRESSION_PATTERNS`
   and `TEST_ASSERTION_PATTERNS` list them). Stop and ask instead.
+- If `TRACEABILITY_CHECK` is not `off`, a test that implements a case from the feature's
+  `test-specs.md` carries that case's id (*Naming* in
+  `.ai/standards/universal/testing-principles.md`). The gate's `traceability` line lists every
+  acceptance criterion with no test case and every test case with no test. A `unit`,
+  `integration` or `component` case named in no test file is closed with a test. Any other gap
+  is in the documents: stop and report it. Never edit `user-stories.md` or `test-specs.md` to
+  clear a gap.
 - If `TENANT_ISOLATION_CHECK` is on, every data-access change must be scoped by `TENANT_KEY`.
   Crossing that boundary is a CRITICAL security bug.
 - If `FRONTEND_ENV_CHECK` is on, obey `FRONTEND_ENV_GOOD_HINT` for environment access.

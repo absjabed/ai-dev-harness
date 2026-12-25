@@ -43,7 +43,7 @@
         <mxCell id="p1c15" value="&lt;b&gt;agent-memory/&amp;lt;agent&amp;gt;/&lt;/b&gt;&lt;br&gt;what reviewer, security-scanner, critic and&lt;br&gt;harness-engineer learned · created on first run" style="shape=note;backgroundOutline=1;size=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p1c1">
           <mxGeometry x="430" y="572" width="350" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="p1c16" value="&lt;b&gt;scripts/&lt;/b&gt;&lt;br&gt;quality-gate.sh · quality-metrics.py&lt;br&gt;devops-mode.sh · md-to-docx.py" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p1c1">
+        <mxCell id="p1c16" value="&lt;b&gt;scripts/&lt;/b&gt;&lt;br&gt;quality-gate.sh · quality-metrics.py&lt;br&gt;traceability.py · devops-mode.sh&lt;br&gt;md-to-docx.py" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p1c1">
           <mxGeometry x="60" y="668" width="350" height="76" as="geometry" />
         </mxCell>
         <mxCell id="p1c17" value="&lt;b&gt;HARNESS_VERSION&lt;/b&gt;&lt;br&gt;the template release this copy came from" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p1c1">
@@ -394,10 +394,10 @@
         <mxCell id="p3c5" value="&lt;b&gt;Jira issue&lt;/b&gt;&lt;br&gt;issue key + Fix version&lt;br&gt;(Atlassian MCP, read-only)" style="rounded=1;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
           <mxGeometry x="56" y="142" width="240" height="108" as="geometry" />
         </mxCell>
-        <mxCell id="p3c6" value="&lt;b&gt;/ba: BA Studio&lt;/b&gt;&lt;br&gt;interviews you:&lt;br&gt;single feature or epic?" style="rounded=1;arcSize=8;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
+        <mxCell id="p3c6" value="&lt;b&gt;/ba: BA Studio&lt;/b&gt;&lt;br&gt;interviews you:&lt;br&gt;single feature or epic?&lt;br&gt;numbers stories and criteria" style="rounded=1;arcSize=8;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
           <mxGeometry x="324" y="142" width="240" height="108" as="geometry" />
         </mxCell>
-        <mxCell id="p3c7" value="&lt;b&gt;/qa: QA Studio&lt;/b&gt;&lt;br&gt;interviews the tester:&lt;br&gt;test spec per feature" style="rounded=1;arcSize=8;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
+        <mxCell id="p3c7" value="&lt;b&gt;/qa: QA Studio&lt;/b&gt;&lt;br&gt;interviews the tester:&lt;br&gt;test spec per feature, with a&lt;br&gt;coverage matrix: criterion → test case" style="rounded=1;arcSize=8;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
           <mxGeometry x="592" y="142" width="240" height="108" as="geometry" />
         </mxCell>
         <mxCell id="p3c8" value="&lt;b&gt;/workflows:feature&lt;/b&gt;&lt;br&gt;spec → design → build →&lt;br&gt;quality gate → review ∥ security&lt;br&gt;→ runtime checks → commit" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
@@ -418,7 +418,7 @@
         <mxCell id="p3c19" value="requirement-spec.md&lt;br&gt;&lt;i&gt;(Source issue + Fix version)&lt;/i&gt;" style="shape=note;backgroundOutline=1;size=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
           <mxGeometry x="334" y="344" width="220" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="p3c20" value="user-stories.md" style="shape=note;backgroundOutline=1;size=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
+        <mxCell id="p3c20" value="user-stories.md&lt;br&gt;&lt;i&gt;(US and AC ids)&lt;/i&gt;" style="shape=note;backgroundOutline=1;size=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
           <mxGeometry x="334" y="396" width="220" height="40" as="geometry" />
         </mxCell>
         <mxCell id="p3c21" value="epic-breakdown.md &lt;i&gt;(epic only)&lt;/i&gt;" style="shape=note;backgroundOutline=1;size=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="p3c1">
@@ -1557,7 +1557,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="page9" name="9 Quality Gate">
-    <mxGraphModel dx="1700" dy="1230" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1230" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1700" dy="1294" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1294" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="qgc0" />
         <mxCell id="qgc1" parent="qgc0" />
@@ -1570,14 +1570,14 @@
         <mxCell id="qgc4" value="quality-gate.sh --base &amp;lt;ref&amp;gt; [--mutation]" style="rounded=1;arcSize=50;fillColor=#1f4e79;strokeColor=#1f4e79;fontColor=#ffffff;fontStyle=1;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="qgc1">
           <mxGeometry x="160" y="110" width="380" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="qgc5" value="&lt;b&gt;Read the settings&lt;/b&gt;&lt;br&gt;hooks.env is parsed as data, never run · the base commit's stricter limits, suppression mode and file lists are kept, so a change cannot loosen them for itself" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
+        <mxCell id="qgc5" value="&lt;b&gt;Read the settings&lt;/b&gt;&lt;br&gt;hooks.env is parsed as data, never run · the base commit's stricter limits, suppression and traceability modes and file lists are kept, so a change cannot loosen them for itself" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
           <mxGeometry x="60" y="176" width="580" height="66" as="geometry" />
         </mxCell>
         <mxCell id="qgc6" value="&lt;b&gt;Change id&lt;/b&gt;: a hash of the changed source and test files, printed first; two runs with the same id measured the same code" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
           <mxGeometry x="60" y="266" width="580" height="48" as="geometry" />
         </mxCell>
         <mxCell id="qgc9" value="&lt;b&gt;Checks&lt;/b&gt;: each one skipped while its hooks.env value is blank" style="rounded=1;arcSize=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=14;fillColor=#f7f7f7;strokeColor=#bbbbbb;fontColor=#333333;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="qgc1">
-          <mxGeometry x="40" y="340" width="620" height="560" as="geometry" />
+          <mxGeometry x="40" y="340" width="620" height="624" as="geometry" />
         </mxCell>
         <mxCell id="qgc10" value="&lt;b&gt;gate-config&lt;/b&gt; · always on&lt;br&gt;&lt;i&gt;fails when:&lt;/i&gt; a check would run blind; else it WARNs on each hooks.env, .gitattributes or gate-file change" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
           <mxGeometry x="60" y="378" width="580" height="56" as="geometry" />
@@ -1600,26 +1600,29 @@
         <mxCell id="qgc22" value="&lt;b&gt;test-removal&lt;/b&gt; · SUPPRESSION_CHECK · TEST_ASSERTION_PATTERNS&lt;br&gt;&lt;i&gt;fails when:&lt;/i&gt; a test case or assertion is removed or rewritten (warn lists each one)" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
           <mxGeometry x="60" y="762" width="580" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="qgc24" value="&lt;b&gt;mutation&lt;/b&gt; · MUTATION_CMD · MUTATION_GLOBS · only with --mutation, after all else passed&lt;br&gt;&lt;i&gt;fails when:&lt;/i&gt; the tool's threshold is missed; the result is kept for that change id" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
+        <mxCell id="qgc53" value="&lt;b&gt;traceability&lt;/b&gt; · TRACEABILITY_CHECK = warn | fail (python 3)&lt;br&gt;&lt;i&gt;fails when:&lt;/i&gt; a criterion has no test case, or an automated test case has no test (warn lists each one)" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
           <mxGeometry x="60" y="826" width="580" height="56" as="geometry" />
         </mxCell>
+        <mxCell id="qgc24" value="&lt;b&gt;mutation&lt;/b&gt; · MUTATION_CMD · MUTATION_GLOBS · only with --mutation, after all else passed&lt;br&gt;&lt;i&gt;fails when:&lt;/i&gt; the tool's threshold is missed; the result is kept for that change id" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
+          <mxGeometry x="60" y="890" width="580" height="56" as="geometry" />
+        </mxCell>
         <mxCell id="qgc26" value="&lt;b&gt;Verdict&lt;/b&gt;" style="rhombus;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="qgc1">
-          <mxGeometry x="270" y="924" width="160" height="70" as="geometry" />
+          <mxGeometry x="270" y="988" width="160" height="70" as="geometry" />
         </mxCell>
         <mxCell id="qgc28" value="&lt;b&gt;PASS&lt;/b&gt;&lt;br&gt;exit 0" style="rounded=1;arcSize=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
-          <mxGeometry x="40" y="1030" width="136" height="96" as="geometry" />
+          <mxGeometry x="40" y="1094" width="136" height="96" as="geometry" />
         </mxCell>
         <mxCell id="qgc30" value="&lt;b&gt;PASS (partial: …)&lt;/b&gt;&lt;br&gt;build or tests not configured: run them by hand" style="rounded=1;arcSize=8;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
-          <mxGeometry x="188" y="1030" width="136" height="96" as="geometry" />
+          <mxGeometry x="188" y="1094" width="136" height="96" as="geometry" />
         </mxCell>
         <mxCell id="qgc32" value="&lt;b&gt;NOT CONFIGURED&lt;/b&gt;&lt;br&gt;no gate values: the workflow verifies by hand" style="rounded=1;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="qgc1">
-          <mxGeometry x="336" y="1030" width="136" height="96" as="geometry" />
+          <mxGeometry x="336" y="1094" width="136" height="96" as="geometry" />
         </mxCell>
         <mxCell id="qgc34" value="&lt;b&gt;FAIL&lt;/b&gt; · exit 1&lt;br&gt;the workflow STOPs: fix the cause, or you accept it in your words" style="shape=hexagon;perimeter=hexagonPerimeter2;size=0.06;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="qgc1">
-          <mxGeometry x="484" y="1030" width="156" height="96" as="geometry" />
+          <mxGeometry x="484" y="1094" width="156" height="96" as="geometry" />
         </mxCell>
         <mxCell id="qgc36" value="Full logs go under .git/quality-gate/, so nothing new needs git-ignoring." style="text;fontSize=12;fontColor=#555555;align=left;verticalAlign=top;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="qgc1">
-          <mxGeometry x="40" y="1140" width="620" height="20" as="geometry" />
+          <mxGeometry x="40" y="1204" width="620" height="20" as="geometry" />
         </mxCell>
         <mxCell id="qgc37" value="&lt;b&gt;Where it runs&lt;/b&gt;" style="rounded=1;arcSize=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=14;fillColor=#f7f7f7;strokeColor=#bbbbbb;fontColor=#333333;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="qgc1">
           <mxGeometry x="680" y="110" width="640" height="640" as="geometry" />
@@ -1667,7 +1670,7 @@
           <mxGeometry x="1340" y="602" width="300" height="40" as="geometry" />
         </mxCell>
         <mxCell id="qgc52" value="&lt;i&gt;Legend:&lt;/i&gt; navy = start · blue = step · yellow diamond = decision · red hexagon = STOP · green = where it runs / rule · grey = not used · red box = hard rule · orange = where the result is kept" style="text;fontSize=12;fontColor=#555555;align=left;verticalAlign=top;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="qgc1">
-          <mxGeometry x="40" y="1186" width="1620" height="20" as="geometry" />
+          <mxGeometry x="40" y="1250" width="1620" height="20" as="geometry" />
         </mxCell>
         <mxCell id="qgc7" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="qgc1" source="qgc4" target="qgc5">
           <mxGeometry relative="1" as="geometry" />
@@ -1696,7 +1699,10 @@
         <mxCell id="qgc23" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="qgc1" source="qgc20" target="qgc22">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="qgc25" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="qgc1" source="qgc22" target="qgc24">
+        <mxCell id="qgc25" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="qgc1" source="qgc22" target="qgc53">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qgc54" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="qgc1" source="qgc53" target="qgc24">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="qgc27" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="qgc1" source="qgc24" target="qgc26">
@@ -2003,7 +2009,7 @@
         <mxCell id="p10c49" value="&lt;b&gt;CONTEXT&lt;/b&gt; after compaction: branch, scope, in-progress feature or epic,&lt;br&gt;STATE.md current phase and next action, the last 5 commits" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p10c1">
           <mxGeometry x="700" y="874" width="580" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="p10c52" value='&lt;b&gt;.claude/hooks/hooks.env&lt;/b&gt; — template defaults&lt;br&gt;blank or "off" = check skipped&lt;br&gt;PROTECTED_BRANCHES=""&lt;br&gt;WORK_BRANCH_PREFIXES=""&lt;br&gt;VCS_CLI="git" · PR_TERM="pull request"&lt;br&gt;DEPLOY_CMD="" · PROD_STAGE=""&lt;br&gt;PACKAGE_DIRS, BACKEND_DIR, FRONTEND_DIR=""&lt;br&gt;TYPECHECK_CMD, LINT_CMD, PACKAGE_CMDS=""&lt;br&gt;MIGRATIONS_GLOB, SENSITIVE_CONFIG_GLOBS=""&lt;br&gt;TENANT_ISOLATION_CHECK="off"&lt;br&gt;FRONTEND_ENV_CHECK="off"&lt;br&gt;DESIGN_TOKEN_CHECK="off" · TDD_CHECK="off"&lt;br&gt;SUPPRESSION_CHECK="off"&lt;br&gt;gate: GATE_BUILD_CMD, GATE_TEST_CMD,&lt;br&gt;COVERAGE_MIN, COMPLEXITY_MAX, CRAP_MAX,&lt;br&gt;MUTATION_CMD="" (SOURCE_GLOBS preset)&lt;br&gt;E2E_FORBIDDEN_HOSTS=""' style="rounded=1;arcSize=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p10c1">
+        <mxCell id="p10c52" value='&lt;b&gt;.claude/hooks/hooks.env&lt;/b&gt; — template defaults&lt;br&gt;blank or "off" = check skipped&lt;br&gt;PROTECTED_BRANCHES=""&lt;br&gt;WORK_BRANCH_PREFIXES=""&lt;br&gt;VCS_CLI="git" · PR_TERM="pull request"&lt;br&gt;DEPLOY_CMD="" · PROD_STAGE=""&lt;br&gt;PACKAGE_DIRS, BACKEND_DIR, FRONTEND_DIR=""&lt;br&gt;TYPECHECK_CMD, LINT_CMD, PACKAGE_CMDS=""&lt;br&gt;MIGRATIONS_GLOB, SENSITIVE_CONFIG_GLOBS=""&lt;br&gt;TENANT_ISOLATION_CHECK="off"&lt;br&gt;FRONTEND_ENV_CHECK="off"&lt;br&gt;DESIGN_TOKEN_CHECK="off" · TDD_CHECK="off"&lt;br&gt;SUPPRESSION_CHECK="off"&lt;br&gt;TRACEABILITY_CHECK="off"&lt;br&gt;gate: GATE_BUILD_CMD, GATE_TEST_CMD,&lt;br&gt;COVERAGE_MIN, COMPLEXITY_MAX, CRAP_MAX,&lt;br&gt;MUTATION_CMD="" (SOURCE_GLOBS preset)&lt;br&gt;E2E_FORBIDDEN_HOSTS=""' style="rounded=1;arcSize=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p10c1">
           <mxGeometry x="1300" y="170" width="360" height="280" as="geometry" />
         </mxCell>
         <mxCell id="p10c54" value="&lt;b&gt;Exit codes&lt;/b&gt;&lt;br&gt;exit 2 → blocked; Claude reads the stderr&lt;br&gt;exit 0 + additionalContext JSON → a&lt;br&gt;warning Claude sees (stderr alone reaches&lt;br&gt;nobody) · Stop → systemMessage to you" style="rounded=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;html=1;whiteSpace=wrap;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=6;" vertex="1" parent="p10c1">

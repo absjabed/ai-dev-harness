@@ -48,7 +48,7 @@ This repo ships as a template: every project-specific value is a `{{TOKEN}}` or 
 | **Claude Code** (CLI, desktop app, or IDE extension), opened at the repo root | The harness is a set of slash commands, sub-agents and hooks it loads per repo |
 | **Bash** (Git Bash or WSL on Windows), on `PATH` | The 9 hooks in `.claude/hooks/` are `.sh` scripts. Without bash they fail silently and the guardrails don't run |
 | **git** | Branch guards, changelog/release commands, and the epic workflow's worktrees |
-| *(for the quality gate's complexity and CRAP checks)* **python 3** + `pip install lizard` | Only when `COMPLEXITY_MAX` or `CRAP_MAX` is set; a missing tool is a FAIL, never a silent pass |
+| *(for the quality gate's complexity and CRAP checks)* **python 3** + `pip install lizard` | Only when `COMPLEXITY_MAX` or `CRAP_MAX` is set (python 3 alone also runs the traceability check, `TRACEABILITY_CHECK`); a missing tool is a FAIL, never a silent pass |
 | *(for UI runtime checks)* **Claude in Chrome** | The default UI driver: start with `claude --chrome` (or `/chrome` → *Enabled by default*), install the extension, sign in with `/login`. Without it, Playwright is used |
 | *(optional)* an MCP server connection | `.mcp.json` ships Atlassian (Jira/Confluence, OAuth), a Figma bridge and Playwright. Authenticate once with `/mcp`. Everything degrades gracefully when not connected |
 
@@ -236,7 +236,9 @@ AI Dev Harness automatically blocks unsafe operations, including:
 At each verify step, a quality gate measures the change instead of trusting the agent's word:
 build, type-check, lint, tests, coverage of the changed lines, complexity and CRAP of the touched
 functions, and optionally mutation testing. The agent must fix failures at the cause. A suppression
-guard catches it silencing a check, or deleting or rewriting a test, instead.
+guard catches it silencing a check, or deleting or rewriting a test, instead. Where it is switched
+on, a traceability check also confirms that every acceptance criterion has a test case and every
+automated test case has a test.
 
 ---
 

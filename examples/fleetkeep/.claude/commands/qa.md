@@ -25,3 +25,16 @@ are missing. Interview the tester to close coverage gaps, then write the branded
 `.ai/features/<slug>/<sub-feature>/test-specs.md` per sub-feature for an epic — each beginning with
 the rendered branded header from `.ai/templates/artifact-header.md`. `/workflows:feature` consumes
 these and never regenerates them.
+
+**Before the handoff**, check each folder you wrote a `test-specs.md` into (the feature folder, or
+each `<sub-feature>/` of an epic), with one `--unit` per folder:
+
+```bash
+python3 .claude/scripts/traceability.py --spec-only --mode fail --unit .ai/features/<slug>
+```
+
+Try `python3`, then `python`. Fix every gap it reports by the persona's **Ids and the coverage
+matrix** rules, asking the tester where the fix is their decision, and run it again until it
+passes. Only if neither command is Python 3, say so in the handoff and check the coverage matrix
+by hand against the same rules instead. Skip the check for a spec written from a pasted
+requirement with no `user-stories.md`: there is nothing to link to yet, as the persona says.

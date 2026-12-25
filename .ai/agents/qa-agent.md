@@ -44,7 +44,8 @@ assertion is missing. Strengthen the test, never the threshold.
 - Test files: follow the scope's convention in `tech-specific.md` (location and naming — e.g.
   beside the unit under test, or in a mirrored test project).
 - Test names: describe the behavior — `"returns 409 when the record already exists"`,
-  not how it's implemented.
+  not how it's implemented. A test that implements a case from the feature's test spec also
+  carries that case's id: see *Naming* in `testing-principles.md`.
 - Arrange / Act / Assert; one behavior per test; tests fast, isolated, repeatable.
 - Use the test plan template at `.ai/templates/test-plan.md`.
 

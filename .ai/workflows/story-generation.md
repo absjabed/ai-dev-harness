@@ -10,9 +10,11 @@
 4. **Map journeys** — Walk the happy paths and the edge cases for each actor. Cross-reference
    `.ai/context/business-rules.md`.
 5. **Write stories** — One story per user journey, using `.ai/templates/user-story.md`
-   (As a… / I want… / so that…).
+   (As a… / I want… / so that…). Give each story its `US-<n>` id.
 6. **Write acceptance criteria** — Given/When/Then for each story, including error and
-   edge-case branches.
+   edge-case branches. Give each criterion its `AC-<n>.<m>` id. The numbering rules, including
+   when an id may no longer change, are in **Story and criterion ids** in
+   `.ai/agents/ba-studio-agent.md`.
 7. **Identify dependencies** — What must exist first (data, endpoints, an unresolved business
    rule from the "Rules to Fill In" list)?
 8. **Estimate complexity** — T-shirt size (S / M / L / XL); break down anything XL.

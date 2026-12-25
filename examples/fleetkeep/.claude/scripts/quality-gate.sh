@@ -29,6 +29,8 @@
 #                on the functions the change touched, via quality-metrics.py
 #   suppressions lint/coverage suppressions and skipped tests the change adds (SUPPRESSION_CHECK)
 #   test-removal test cases and assertions it removes or changes (SUPPRESSION_CHECK)
+#   traceability each acceptance criterion has a test case and each automated test case a test, in
+#                the feature folders the change touches, via traceability.py (TRACEABILITY_CHECK)
 #   gate-config  the hooks.env values and gate files it changes, since loosening them needs a person
 #                (always on; a WARN, or a FAIL when a check could not run or a command changed the tree)
 #   mutation     MUTATION_CMD with {files}, {base} and {each:…} filled in, over the changed files
@@ -58,7 +60,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # line per key counts: '...' and "..." without $ or a backtick, joined segments, \x escapes, a
 # bare word, a trailing # comment. A key on any other kind of line is left unset (the base's
 # value applies where one is kept) and listed under gate-config.
-CFG_KEYS="GATE_BUILD_CMD GATE_TEST_CMD TYPECHECK_CMD LINT_CMD PACKAGE_DIRS PACKAGE_CMDS SOURCE_GLOBS TEST_FILE_PATTERNS COVERAGE_REPORTS COVERAGE_MIN COVERAGE_EXEMPT_GLOBS COMPLEXITY_MAX CRAP_MAX MUTATION_CMD MUTATION_GLOBS SUPPRESSION_CHECK SUPPRESSION_PATTERNS TEST_ASSERTION_PATTERNS"
+CFG_KEYS="GATE_BUILD_CMD GATE_TEST_CMD TYPECHECK_CMD LINT_CMD PACKAGE_DIRS PACKAGE_CMDS SOURCE_GLOBS TEST_FILE_PATTERNS COVERAGE_REPORTS COVERAGE_MIN COVERAGE_EXEMPT_GLOBS COMPLEXITY_MAX CRAP_MAX MUTATION_CMD MUTATION_GLOBS SUPPRESSION_CHECK SUPPRESSION_PATTERNS TEST_ASSERTION_PATTERNS TRACEABILITY_CHECK"
 CFG_BAD=""
 cfg_value() {  # cfg_value <text after KEY=>: prints the value, or fails if bash would expand it
   local s="$1" out="" seg
@@ -116,7 +118,7 @@ while [[ $# -gt 0 ]]; do
     --base) [[ $# -ge 2 && -n "$2" ]] || { echo "quality-gate: --base needs a ref" >&2; exit 2; }; BASE="$2"; shift 2 ;;
     --mutation) MUTATION=1; shift ;;
     --baseline) BASELINE=1; shift ;;
-    -h|--help) sed -n '2,40p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help) sed -n '2,42p' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) echo "quality-gate: unknown argument '$1' (see --help)" >&2; exit 2 ;;
   esac
 done
@@ -270,7 +272,7 @@ fi
 # commit's hooks.env too and keeps the stricter of the two. A loosening takes effect once the
 # change is merged. Other values (the commands, PACKAGE_DIRS, MUTATION_GLOBS) are the working
 # tree's, and the gate-config check lists every change to them, and to the gate's own files.
-#   SUPPRESSION_CHECK                         the stricter mode
+#   SUPPRESSION_CHECK, TRACEABILITY_CHECK     the stricter mode
 #   SUPPRESSION_PATTERNS, TEST_ASSERTION_PATTERNS  both patterns
 #   SOURCE_GLOBS                              both lists (blank at the base = every file, kept)
 #   TEST_FILE_PATTERNS, COVERAGE_EXEMPT_GLOBS the base's
@@ -286,17 +288,23 @@ BASE_CFG="$(git show "$MERGE_BASE:.claude/hooks/hooks.env" 2>/dev/null | tr -d '
 base_has() { ( for k in $CFG_KEYS; do unset "$k"; done; eval "$BASE_CFG" >/dev/null 2>&1; [[ -n "${!1+x}" ]] ); }
 base_value() { ( for k in $CFG_KEYS; do unset "$k"; done; eval "$BASE_CFG" >/dev/null 2>&1; printf '%s' "${!1:-}" ); }
 mode_rank() { case "$1" in block) echo 2 ;; warn) echo 1 ;; *) echo 0 ;; esac; }
+# TRACEABILITY_CHECK: off | warn | fail. Any other value counts as fail, so a typo cannot switch it off.
+trace_rank() { case "$1" in ""|off) echo 0 ;; warn) echo 1 ;; *) echo 2 ;; esac; }
 # num_pick <higher|lower> <a> <b>: the stricter number; a blank one loses.
 num_pick() {
   if [[ -z "$2" ]]; then printf '%s' "$3"; elif [[ -z "$3" ]]; then printf '%s' "$2"
   else awk -v w="$1" -v a="$2" -v b="$3" 'BEGIN { if ((w == "higher") == (a + 0 >= b + 0)) print a; else print b }'; fi
 }
-KEPT_KEYS="SUPPRESSION_CHECK SOURCE_GLOBS TEST_FILE_PATTERNS COVERAGE_EXEMPT_GLOBS COVERAGE_MIN COMPLEXITY_MAX CRAP_MAX GATE_BUILD_CMD GATE_TEST_CMD TYPECHECK_CMD LINT_CMD MUTATION_CMD"
+KEPT_KEYS="SUPPRESSION_CHECK TRACEABILITY_CHECK SOURCE_GLOBS TEST_FILE_PATTERNS COVERAGE_EXEMPT_GLOBS COVERAGE_MIN COMPLEXITY_MAX CRAP_MAX GATE_BUILD_CMD GATE_TEST_CMD TYPECHECK_CMD LINT_CMD MUTATION_CMD"
 for k in $KEPT_KEYS SUPPRESSION_PATTERNS TEST_ASSERTION_PATTERNS; do printf -v "WORK_$k" '%s' "${!k:-}"; done
 if [[ -n "$BASE_CFG" ]]; then
   if base_has SUPPRESSION_CHECK; then
     b="$(base_value SUPPRESSION_CHECK)"
     [[ $(mode_rank "$b") -gt $(mode_rank "${SUPPRESSION_CHECK:-off}") ]] && SUPPRESSION_CHECK="$b"
+  fi
+  if base_has TRACEABILITY_CHECK; then
+    b="$(base_value TRACEABILITY_CHECK)"
+    [[ $(trace_rank "$b") -gt $(trace_rank "${TRACEABILITY_CHECK:-}") ]] && TRACEABILITY_CHECK="$b"
   fi
   for k in SUPPRESSION_PATTERNS TEST_ASSERTION_PATTERNS; do
     base_has "$k" || continue
@@ -838,6 +846,61 @@ else
       printf '%-12s WARN  %s test case/assertion line(s) removed or changed: each needs a stated reason in the test report, or restoring\n' test-removal "$n_lost"
     fi
     printf '%s\n' "$lost" | head -n 20 | sed 's/^/    /'
+  fi
+fi
+
+# ── traceability: criterion → test case → test ───────────────────────────────
+# Diff coverage shows the changed lines ran, not that every acceptance criterion was built. For
+# each feature folder the change touches (the nearest folder above a changed .ai/features/ path
+# that holds user-stories.md or test-specs.md: the feature's, or a sub-feature's in an epic, so
+# a sub-feature built in its own worktree is judged alone), traceability.py checks the two
+# documents against each other and looks for each automated test case's id in the test files.
+# Prints nothing while TRACEABILITY_CHECK is off.
+if [[ $(trace_rank "${TRACEABILITY_CHECK:-}") -gt 0 ]]; then
+  TRACE_MODE=fail; [[ "$TRACEABILITY_CHECK" == "warn" ]] && TRACE_MODE=warn
+  TRACE_UNITS=()
+  trace_unit() {  # trace_unit <dir>: adds it once
+    local u
+    for u in "${TRACE_UNITS[@]}"; do [[ "$u" == "$1" ]] && return; done
+    TRACE_UNITS+=("$1")
+  }
+  for f in "${CHANGED[@]}"; do
+    [[ "$f" == .ai/features/*/* ]] || continue
+    d="${f%/*}"
+    while [[ "$d" == .ai/features/* ]]; do
+      if [[ -f "$d/user-stories.md" || -f "$d/test-specs.md" ]]; then trace_unit "$d"; break; fi
+      d="${d%/*}"
+    done
+  done
+  for f in "${DELETED[@]}"; do  # deleting the documents is not a way past the check
+    case "$f" in .ai/features/*/user-stories.md|.ai/features/*/test-specs.md) trace_unit "${f%/*}" ;; esac
+  done
+  # nor is renaming them or moving them out: the folder they left is judged, unless the document
+  # kept its name inside .ai/features/ (a renamed feature folder, judged where it is now)
+  while IFS=$'\t' read -r _ f new; do
+    case "$f" in .ai/features/*/user-stories.md|.ai/features/*/test-specs.md) ;; *) continue ;; esac
+    [[ "$new" == .ai/features/*/"${f##*/}" ]] || trace_unit "${f%/*}"
+  done < <(git diff --no-ext-diff --name-status -M --diff-filter=R "$MERGE_BASE" 2>/dev/null)  # no pathspec: one would hide where a file went
+  if [[ ${#TRACE_UNITS[@]} -eq 0 ]]; then
+    skip traceability "no feature folder with user stories or a test spec in the change"
+  else
+    RAN=1
+    find_python
+    if [[ -z "$PY" ]]; then
+      FAILED=1; OTHERS_OK=0
+      printf '%-12s FAIL  python 3 not found; the configured traceability check could not run\n' traceability
+    else
+      args=(--mode "$TRACE_MODE" --base "$MERGE_BASE")
+      set -f
+      for g in ${TEST_FILE_PATTERNS:-}; do args+=(--test-glob "$g"); done
+      for g in ${SOURCE_GLOBS:-}; do args+=(--source-glob "$g"); done
+      set +f
+      for u in "${TRACE_UNITS[@]}"; do args+=(--unit "$u"); done
+      out="$("$PY" "$SCRIPT_DIR/traceability.py" "${args[@]}" 2>&1)"
+      rc=$?
+      printf '%s\n' "$out" | tee "$LOG_DIR/traceability.log"
+      [[ $rc -ne 0 ]] && { FAILED=1; OTHERS_OK=0; }
+    fi
   fi
 fi
 

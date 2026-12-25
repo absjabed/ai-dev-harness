@@ -17,7 +17,7 @@ These are interactive: they interview you, then write branded artifacts into `.a
 |---------|-------------|--------------|-----------|
 | `/init-project` | Whoever sets up the repo | Interviews you about stack, conventions, VCS, and branding, then fills every skeleton, writes `.claude/hooks/hooks.env`, and configures branding | `[one-line project description]` (optional) |
 | `/ba` | Business Analyst | Interviews the BA, decides single feature vs epic, then writes `requirement-spec.md` + `user-stories.md` (and, for an epic, `epic-breakdown.md` + per-sub-feature specs); every spec records the release Fix version in its `## Source issue` block | `<feature-name> [rough requirement or issue key]` |
-| `/qa` | QA / Tester | Reads the feature's requirement + user stories, interviews for gaps, writes `test-specs.md` (one per sub-feature for an epic) | `<feature-name>` |
+| `/qa` | QA / Tester | Reads the feature's requirement + user stories, interviews for gaps, writes `test-specs.md` with its coverage matrix, criterion → test case (one per sub-feature for an epic) | `<feature-name>` |
 
 **Example**
 ```
