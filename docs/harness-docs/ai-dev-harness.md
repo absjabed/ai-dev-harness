@@ -309,7 +309,7 @@ When you run it:
 
 ## 9. Quality gate (`quality-gate.sh`)
 
-![Quality gate: the settings read with the base commit's stricter limits, the change id, the eight checks, a verdict of PASS, PASS (partial), NOT CONFIGURED or FAIL, where each workflow runs it, the hard rules, and where its result is kept](diagrams/ai-dev-harness/09-quality-gate.png)
+![Quality gate: the settings read with the base commit's stricter limits, the change id, the nine checks, a verdict of PASS, PASS (partial), NOT CONFIGURED or FAIL, where each workflow runs it, the hard rules, and where its result is kept](diagrams/ai-dev-harness/09-quality-gate.png)
 
 The script is [`.claude/scripts/quality-gate.sh`](../../.claude/scripts/quality-gate.sh), and
 `quality-metrics.py` computes its coverage, complexity and CRAP numbers. It gives one PASS or FAIL
