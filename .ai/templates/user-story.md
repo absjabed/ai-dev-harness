@@ -1,5 +1,5 @@
 <!-- Prepend the branded header from .ai/templates/artifact-header.md before this content. -->
-# User Story: [Story Title]
+# User Story: US-1 — [Story Title]
 
 ## Story
 As a **[user role]**,  
@@ -7,13 +7,8 @@ I want **[capability/action]**,
 So that **[business value/outcome]**.
 
 ## Acceptance Criteria
-- **Given** [initial context]  
-  **When** [action taken]  
-  **Then** [expected result]
-
-- **Given** [edge case context]  
-  **When** [action taken]  
-  **Then** [expected result]
+- **AC-1.1** — **Given** [initial context] **When** [action taken] **Then** [expected result]
+- **AC-1.2** — **Given** [edge case context] **When** [action taken] **Then** [expected result]
 
 ## Out of Scope
 - [Explicitly list what this story does NOT cover]

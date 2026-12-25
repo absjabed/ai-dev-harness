@@ -88,7 +88,7 @@ Derive `<slug>` as a kebab-case slug from the feature/epic name in the request.
      `requirement-spec.md` — sub-features of one epic can ship in different releases, so confirm
      each one with the BA instead of copying the epic's value.
 2. **`user-stories.md`** — one or more stories using the user-story template, each with acceptance
-   criteria.
+   criteria, numbered as **Story and criterion ids** below defines.
 
 ### Epic → write to `.ai/features/<slug>/`
 
@@ -106,6 +106,26 @@ Derive `<slug>` as a kebab-case slug from the feature/epic name in the request.
    `<sub-feature>/user-stories.md` (same shape as the single-feature artifacts, scoped to that
    sub-feature). The presence of `epic-breakdown.md` is how `/workflows:feature` and `/qa` know this
    is an epic.
+
+### Story and criterion ids
+
+Every story and every acceptance criterion in a `user-stories.md` carries an id. The test spec
+links its test cases to the criteria by these ids, and a script checks the links, so write them
+exactly as the user-story template shows:
+
+- **Story** — `US-<n>` in the story's heading (`# User Story: US-1 — [Story Title]`), numbered
+  from 1.
+- **Acceptance criterion** — `AC-<n>.<m>`, criterion *m* of story *n*, at the start of its bullet
+  (`- **AC-1.1** — **Given** … **When** … **Then** …`). One criterion per bullet: an edge case
+  or an error branch is its own criterion with its own id. No other bullet starts with a
+  criterion id (a note may mention one mid-sentence), or it counts as a second definition. The
+  criteria listed in `requirement-spec.md` carry no ids of their own.
+- **Per file** — each `user-stories.md` starts again at `US-1`, so every sub-feature of an epic
+  has its own `US-1`.
+- **Never renumber or reuse an id once `/qa` has run for the feature** (a `test-specs.md` sits
+  beside the stories): its coverage matrix already names the ids. A new story or criterion takes
+  the next unused number, wherever it sits in the file. A dropped one is deleted and its number
+  stays retired; tell the BA that its row in that coverage matrix has to be removed with it.
 
 Each file **starts with the branded header** (`DOC_TYPE` = "Requirement Spec" / "User Stories" /
 "Epic Breakdown").

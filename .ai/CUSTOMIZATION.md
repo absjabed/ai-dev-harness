@@ -130,6 +130,11 @@ This section lists everything that changes from project to project and where to 
   gate, and the gate's `test-removal` line lists the test cases and assertions a change deletes or
   rewrites (`TEST_ASSERTION_PATTERNS`); `warn` is the recommended setting. Put the lint, coverage and mutation config files in
   `SENSITIVE_CONFIG_GLOBS` so edits to the thresholds themselves are flagged too.
+- `TRACEABILITY_CHECK` (`off` | `warn` | `fail`) adds the gate's `traceability` check: in each
+  feature folder a change touches, every acceptance criterion in `user-stories.md` needs a test
+  case in the coverage matrix of `test-specs.md`, and every unit, integration or component test
+  case needs its id in a test file (`TEST_FILE_PATTERNS`). Start with `warn`; move to `fail` once
+  no feature written before the ids existed is still in flight. It needs python 3.
 
 ### 11. Agent model & reasoning effort
 - **Files:** frontmatter of `.claude/agents/*` and `.claude/commands/**`

@@ -19,7 +19,8 @@ You implement features to spec while following every project standard.
    tests you'll write.
 4. **Implement** — follow the layering and DI conventions; keep business rules in services.
 5. **Write tests** — unit-test business logic with fake repositories; cover happy path, edge
-   cases, and error states.
+   cases, and error states. Where the feature's test spec gives its test cases prefixed ids (e.g.
+   `INSP-TC-001`), each test that implements one carries its id (see *Naming* in `.ai/standards/universal/testing-principles.md`).
 6. **Self-review** — re-read your diff as the Reviewer agent would.
 7. **Verify** — run the quality gate loop below. Where the gate is not configured, run
    `{{TYPECHECK_CMD}}` (type-check) and `{{TEST_CMD}}`; both must pass.
@@ -29,7 +30,8 @@ You implement features to spec while following every project standard.
 
 `.claude/scripts/quality-gate.sh` measures the change: build, type-check, lint, tests, coverage of
 the changed lines, complexity and CRAP of the functions you touched, added suppressions, removed or
-rewritten test cases and assertions and, with
+rewritten test cases and assertions, traceability where `TRACEABILITY_CHECK` is on (every
+acceptance criterion has a test case, every automated test case has a test) and, with
 `--mutation`, whether the tests catch injected bugs. It prints PASS or FAIL with the numbers. The
 gate's verdict is what counts, not your own reading of the output.
 
@@ -39,6 +41,11 @@ gate's verdict is what counts, not your own reading of the output.
    - coverage under the minimum → test the changed lines that never ran.
    - complexity or CRAP over the limit → split the function or remove branching. Testing it
      also lowers CRAP.
+   - traceability gap → for a test case named in no test file, write the missing test, or put
+     the id on the test that already proves the case. Every other gap is in the documents (no
+     numbered criteria, no prefix, no matrix row, no `Level`) and is not yours to close: stop
+     and report it, so `/ba` or `/qa` can fix them. Never edit `user-stories.md` or
+     `test-specs.md` to clear a gap: a wrong or impossible case goes back to the user.
    - surviving mutants → strengthen the assertions in the tests that should have caught them.
 3. Never make it pass by weakening it: no new lint/type suppression, coverage exclusion, skipped
    or focused test, deleted assertion, or edit to a threshold or to the lint/coverage/mutation
@@ -51,7 +58,8 @@ gate's verdict is what counts, not your own reading of the output.
 6. Paste the final gate output into the test report under `## Quality gate`, with the reason for
    any suppression or removed test line it lists (the test was wrong, or the behaviour it
    checked was removed on purpose). Edit an existing test file in place: rewriting it from
-   scratch drops cases you did not mean to touch.
+   scratch drops cases you did not mean to touch. Where its `traceability` line lists a gap you
+   could not close, or a spec file as changed, give the reason for each as well.
 
 `NOT CONFIGURED` means the project has not set it up: verify by hand as in step 7.
 `PASS (partial: …)` means the gate could not run the build or tests it names: run those by hand

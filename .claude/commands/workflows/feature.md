@@ -148,7 +148,7 @@ completely, in order:
    read-only on the same diff and do not conflict.
 
    - **Reviewer** — spawn a `reviewer` Task agent:
-     > "Review the current feature diff for `$ARGUMENTS` against the approved technical spec under `.ai/features/$ARGUMENTS/technical-specs/`. Apply the full reviewer checklist. Output a structured review with BLOCKER/WARNING/SUGGESTION/PRAISE findings and an overall verdict."
+     > "Review the current feature diff for `$ARGUMENTS` against the approved technical spec under `.ai/features/$ARGUMENTS/technical-specs/`, with `user-stories.md` and `test-specs.md` from `.ai/features/$ARGUMENTS/` beside it. Apply the full reviewer checklist. Output a structured review with BLOCKER/WARNING/SUGGESTION/PRAISE findings and an overall verdict."
      Show the verdict in chat **and** ensure the review is saved to
      `.ai/features/$ARGUMENTS/review-report.md` — the reviewer persists the report itself via Bash,
      per its role definition (it is read-only for code, not for reports); verify the file exists
@@ -177,6 +177,9 @@ completely, in order:
    `.ai/features/$ARGUMENTS/test-specs/e2e-report.md`. Fix any FAIL and re-run before step 6; a FAIL
    or a planned check that did not run may only pass step 6 if the user explicitly accepts it.
 6. **STOP** — get user confirmation before finalising. First, if any source or test file changed after the recorded gate run (fixes for review, security or runtime findings), run the gate again the same way and replace the test report's `## Quality gate` section: the run you show must be the final code's (its first line names the change id). Show: test results, the quality gate result as the change's shape (verdict, diff coverage, the touched-functions table, mutation result, every suppression and removed test line with its reason) so the user can review structure and names without reading every line, security scan summary (finding counts by severity), any CRITICAL/HIGH details, the deploy notes from step 5a (fix version, deploy impact — and confirm they hold no secret, since they were written after the scan), and the runtime verification summary from step 5b (PASS / FAIL / NOT RUN counts, every FAIL and NOT RUN — and confirm the e2e report holds no secret or personal data; screenshots are never committed). **Unresolved FAIL or NOT RUN blocks the commit unless the user explicitly accepts each one** — record the acceptance, in their words, in `STATE.md`. Record the gate outcome in `STATE.md`.
+   Where `TRACEABILITY_CHECK` is on, the gate result you show includes its `traceability` line:
+   every gap, every criterion accepted as `none` with its reason, any spec file changed since
+   the base, and every `not checked:`, `not committed:` and `orphan:` line.
    Include any changes under `.claude/agent-memory/` (what the reviewer and security scanner learned; project memory is shared with the team) and list them in what you show.
    - Atomic commits **off** (default): create a single conventional commit after confirmation.
    - Atomic commits **on**: show the list of per-task commits already on `feature/$ARGUMENTS` (plus any uncommitted remainder) for confirmation instead of creating one commit; commit any remainder only after confirmation.
@@ -295,7 +298,7 @@ direction or explicit acceptance (recorded in `STATE.md` and the {{PR_TERM}} des
      > "Run a security scan on `git diff origin/[base-branch]...epic/$ARGUMENTS`. Scope: fullstack. Apply the full security-agent checklist. Output a security report."
 
    - **Reviewer** — spawn a `reviewer` Task agent:
-     > "Review the full epic diff for `$ARGUMENTS` (`git diff origin/[base-branch]...epic/$ARGUMENTS`) against the sub-feature technical specs. Apply the full reviewer checklist. Output a structured review with BLOCKER/WARNING/SUGGESTION/PRAISE findings and an overall verdict."
+     > "Review the full epic diff for `$ARGUMENTS` (`git diff origin/[base-branch]...epic/$ARGUMENTS`) against the sub-feature technical specs, with each sub-feature's `user-stories.md` and `test-specs.md` under `.ai/features/$ARGUMENTS/` beside them. Apply the full reviewer checklist. Output a structured review with BLOCKER/WARNING/SUGGESTION/PRAISE findings and an overall verdict."
 
    Wait for both agents to complete. Include CRITICAL and HIGH findings in the {{PR_TERM}}
    description (step 1 below). CRITICAL findings must be resolved before creating the {{PR_TERM}}.

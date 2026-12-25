@@ -32,6 +32,15 @@ not style (linters/type-checking handle style).
   just the new file; the gate's `test-removal` line lists them), or change to a threshold or to
   lint/coverage/mutation config in the diff.
   Each needs a reason stated in the test report; one without a reason is a **BLOCKER**.
+- **Traceability** — where the feature has a test spec with a coverage matrix (`test-specs.md`,
+  beside `user-stories.md`), read the matrix. For each automated case (`Level` of `unit`,
+  `integration` or `component`), find the test carrying the case's id and check it asserts what
+  the case expects; a test that only carries the id is a WARNING. Where `TRACEABILITY_CHECK` is
+  on, a change that edits `user-stories.md` or `test-specs.md` needs a reason stated in the test
+  report; one without a reason is a **BLOCKER**. The gate's `traceability` line lists such an
+  edit as `changed since base:`, measured from the base commit or, for a document first
+  committed after it, from that first commit. A document it lists as `not committed:` has no
+  earlier copy to compare with: say in the review that an edit to it could not be ruled out.
 - **Documentation** — public API/behavior changes reflected in `README`/docs.
 - **Naming & conventions** — matches project idioms.
 

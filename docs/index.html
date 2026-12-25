@@ -116,7 +116,7 @@ main a{color:var(--accent);text-underline-offset:2px}
         <path d="M12.6 15.9l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <div><strong>AI Dev Harness</strong><span>Setup &amp; component guide · v1.2.3</span></div>
+    <div><strong>AI Dev Harness</strong><span>Setup &amp; component guide · v1.3.0</span></div>
   </div>
   <h2>Start here</h2>
   <a href="#what">What it is</a>
@@ -472,7 +472,7 @@ an editable draw.io source, see <a href="how-it-works.html">How it works</a>.</p
 <tr><td><strong>Claude Code</strong> at the repo root</td><td>Commands, sub-agents and hooks are discovered per repo from <code>.claude/</code></td></tr>
 <tr><td><strong>Bash</strong> on <code>PATH</code> (Git Bash or WSL on Windows)</td><td>All nine hooks are <code>.sh</code> scripts. Without bash they fail quietly, and every guardrail is off even though it looks installed</td></tr>
 <tr><td><strong>git</strong></td><td>Branch guards, changelog/standup commands, and the epic path's worktrees</td></tr>
-<tr><td><em>for the quality gate's complexity and CRAP checks</em> <strong>python 3</strong> + <code>pip install lizard</code></td><td>Only when <code>COMPLEXITY_MAX</code> or <code>CRAP_MAX</code> is set. If they are missing, the gate reports a FAIL instead of passing silently</td></tr>
+<tr><td><em>for the quality gate's complexity and CRAP checks</em> <strong>python 3</strong> + <code>pip install lizard</code></td><td>Only when <code>COMPLEXITY_MAX</code> or <code>CRAP_MAX</code> is set (python 3 alone also runs the traceability check, <code>TRACEABILITY_CHECK</code>). If they are missing, the gate reports a FAIL instead of passing silently</td></tr>
 <tr><td><em>optional</em> an MCP server</td><td><code>.mcp.json</code> ships Atlassian, a Figma bridge and Playwright. Authenticate once with <code>/mcp</code>. Without a server, the features that use it are skipped and everything else still works</td></tr>
 <tr><td><em>for UI runtime checks</em> <strong>Claude in Chrome</strong></td><td>The default UI driver: start with <code>claude --chrome</code> (or <code>/chrome</code> → Enabled by default), install the extension, sign in with <code>/login</code>. Without it, Playwright is used</td></tr>
 </tbody>
@@ -531,6 +531,7 @@ an editable draw.io source, see <a href="how-it-works.html">How it works</a>.</p
   <tr><td><code>TENANT_ISOLATION_CHECK</code> + <code>TENANT_KEY</code></td><td>No tenant-scoping check on data access</td></tr>
   <tr><td><code>GATE_BUILD_CMD</code>, <code>GATE_TEST_CMD</code>, <code>COVERAGE_REPORTS</code> + the limits</td><td>The quality gate prints <code>NOT CONFIGURED</code> and the workflows fall back to the agent's own verification</td></tr>
   <tr><td><code>SUPPRESSION_CHECK</code></td><td>Nothing notices an agent silencing a lint rule, or skipping, deleting or rewriting a test, to get past the gate</td></tr>
+  <tr><td><code>TRACEABILITY_CHECK</code></td><td>Nothing checks that every acceptance criterion has a test case, or that every automated test case has a test</td></tr>
   </tbody>
   </table>
   <p>Smoke-test it: on a protected branch, ask Claude to <code>git push --force</code> and confirm it refuses.
@@ -687,9 +688,9 @@ Sub-agent memory is off when auto memory is disabled.</p>
 </tbody>
 </table>
 <div class="callout"><p>All hook behaviour comes from <code>.claude/hooks/hooks.env</code>, which has
-39 keys. They cover version control, the deploy guard, repo layout, quality commands, the quality
+41 keys. They cover version control, the deploy guard, repo layout, quality commands, the quality
 gate, sensitive files, tenant isolation, frontend env, design tokens, the TDD nudge, the
-suppression guard and the runtime-verification guard. Warnings don't block anything, and they
+suppression guard, traceability and the runtime-verification guard. Warnings don't block anything, and they
 reach Claude itself: a hook that exits 0 sends them as <code>additionalContext</code>, because
 Claude never sees its stderr. The Stop reminder about uncommitted work is shown to you instead. Only the git guard, the e2e guard, the migrations guard and
 <code>SUPPRESSION_CHECK=block</code> block; <code>SENSITIVE_CONFIG_GLOBS</code> only warns.</p></div>
@@ -722,7 +723,8 @@ only what the change touched.</p>
 <tr><td>CRAP</td><td><code>CRAP_MAX</code></td><td>The same for complexity² × (1 − coverage)³ + complexity, which scores complex, untested code high. A touched function already over it also fails when a line the change touched in it is untested</td></tr>
 <tr><td>Suppressions</td><td><code>SUPPRESSION_CHECK</code></td><td><code>block</code> mode and the change silences a check or skips a test; <code>warn</code> lists each one for the reviewer</td></tr>
 <tr><td>Removed tests</td><td><code>SUPPRESSION_CHECK</code>, <code>TEST_ASSERTION_PATTERNS</code></td><td><code>block</code> mode and the change deletes or rewrites a test case or assertion without re-adding it elsewhere; <code>warn</code> lists each one for the reviewer</td></tr>
-<tr><td>Gate config</td><td>Always on</td><td>When a check would run blind: no suppression or assertion pattern compiles, a value is set only on a <code>hooks.env</code> line the gate cannot read and no base value applies, a build, lint or test command changed HEAD, the changed files or what git reads beside them, or the change edits a <code>.gitattributes</code> together with source or test files on a git older than 2.40 (on its own it is a WARN). Otherwise it warns with every <code>hooks.env</code> line the change alters, every <code>.gitattributes</code> it edits, and every edit to the gate's own scripts and hooks, since loosening the gate needs your words. It also keeps the base commit's stricter limits, suppression settings and file lists (<code>SOURCE_GLOBS</code> may only grow; <code>TEST_FILE_PATTERNS</code> and <code>COVERAGE_EXEMPT_GLOBS</code> are the base's once its gate is configured), so a change can't loosen those for itself. Anything else (a gate command, <code>PACKAGE_DIRS</code>, the scripts, hooks and <code>.claude/settings.json</code>) is only listed, for the reviewer and for you to judge</td></tr>
+<tr><td>Traceability</td><td><code>TRACEABILITY_CHECK</code>, <code>TEST_FILE_PATTERNS</code> (needs python 3)</td><td><code>fail</code> mode and, in a feature folder the change touches, an acceptance criterion in <code>user-stories.md</code> has no test case in the coverage matrix of <code>test-specs.md</code> (or <code>none</code> with no reason), or a unit, integration or component test case's id is in no test file; <code>warn</code> lists the gaps</td></tr>
+<tr><td>Gate config</td><td>Always on</td><td>When a check would run blind: no suppression or assertion pattern compiles, a value is set only on a <code>hooks.env</code> line the gate cannot read and no base value applies, a build, lint or test command changed HEAD, the changed files or what git reads beside them, or the change edits a <code>.gitattributes</code> together with source or test files on a git older than 2.40 (on its own it is a WARN). Otherwise it warns with every <code>hooks.env</code> line the change alters, every <code>.gitattributes</code> it edits, and every edit to the gate's own scripts and hooks, since loosening the gate needs your words. It also keeps the base commit's stricter limits, suppression and traceability settings and file lists (<code>SOURCE_GLOBS</code> may only grow; <code>TEST_FILE_PATTERNS</code> and <code>COVERAGE_EXEMPT_GLOBS</code> are the base's once its gate is configured), so a change can't loosen those for itself. Anything else (a gate command, <code>PACKAGE_DIRS</code>, the scripts, hooks and <code>.claude/settings.json</code>) is only listed, for the reviewer and for you to judge</td></tr>
 <tr><td>Mutation</td><td><code>MUTATION_CMD</code>, <code>MUTATION_GLOBS</code> (feature and epic only)</td><td>The mutation tool's threshold is missed: the tests don't notice injected bugs</td></tr>
 </tbody>
 </table>

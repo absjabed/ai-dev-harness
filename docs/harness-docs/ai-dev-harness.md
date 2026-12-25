@@ -69,7 +69,7 @@ The execution layer (`.claude/`):
 | [`.claude/agents/`](../../.claude/agents) | 8 sub-agents, each with its own context window, tool list and model |
 | [`.claude/hooks/`](../../.claude/hooks) | 9 hook scripts and [`hooks.env`](../../.claude/hooks/hooks.env), the one config they all read |
 | [`.claude/settings.json`](../../.claude/settings.json) | Registers each hook on its event and tool matcher |
-| [`.claude/scripts/`](../../.claude/scripts) | `quality-gate.sh` and its engine `quality-metrics.py`, `devops-mode.sh`, `md-to-docx.py` |
+| [`.claude/scripts/`](../../.claude/scripts) | `quality-gate.sh`, its engine `quality-metrics.py` and its traceability check `traceability.py`, `devops-mode.sh`, `md-to-docx.py` |
 | [`.claude/rules/`](../../.claude/rules) | Path-scoped rules that load only when Claude reads or edits a matching file |
 | [`.claude/HARNESS_VERSION`](../../.claude/HARNESS_VERSION) | The template release a project was set up from |
 | `.claude/agent-memory/<agent>/` | Created on first run by the four sub-agents with `memory: project`; committed with the workflows' changes |
@@ -330,6 +330,7 @@ change touches only has to not get worse, so a bug fix doesn't turn into a rewri
 | metrics | `COVERAGE_MIN`, `COMPLEXITY_MAX`, `CRAP_MAX` (needs python 3 and `pip install lizard`) | Too few changed lines ran under test, or a new or more complex function is over the complexity or CRAP limit |
 | suppressions | `SUPPRESSION_CHECK` (`block` or `warn`) | In `block` mode, the change silences a check or skips a test; `warn` lists each one for the reviewer |
 | test-removal | `SUPPRESSION_CHECK`, `TEST_ASSERTION_PATTERNS` | In `block` mode, the change removes or rewrites a test case or assertion |
+| traceability | `TRACEABILITY_CHECK` (`fail` or `warn`), `TEST_FILE_PATTERNS` (needs python 3) | In `fail` mode, an acceptance criterion in a feature folder the change touches has no test case in the test spec's coverage matrix, or a unit, integration or component test case's id is in no test file; `warn` lists the gaps |
 | mutation | `MUTATION_CMD`, `MUTATION_GLOBS`; only with `--mutation`, after everything else passed | The tool's threshold is missed. The result is kept for that exact change |
 
 A check is skipped while its `hooks.env` value is blank.
@@ -339,9 +340,9 @@ A check is skipped while its `hooks.env` value is blank.
   falls back to its own verification. `FAIL` exits 1 and the workflow stops. A configured check that
   can't run counts as a FAIL.
 - A change can't loosen the gate for itself. The gate reads `hooks.env` as data and never runs it,
-  and it keeps the base commit's stricter limits, suppression mode and file lists. After set-up,
-  loosening a limit needs your explicit approval and a line in `.ai/memory/decisions.md`. Removing a
-  check is refused.
+  and it keeps the base commit's stricter limits, suppression and traceability modes and file
+  lists. After set-up, loosening a limit needs your explicit approval and a line in
+  `.ai/memory/decisions.md`. Removing a check is refused.
 - The first line of output is the change id, a hash of the changed source and test files. It tells
   you which code a recorded result measured. Full logs go under `.git/quality-gate/`.
 - `--baseline` measures the whole codebase and writes `.ai/reports/quality-baseline.md`. It judges

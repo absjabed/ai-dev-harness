@@ -24,6 +24,11 @@ actually needs:
 | **UI** | pages, components, client state, routing, styling, forms, client-side calls | the journeys in `test-specs.md`; form validation messages; empty / error / loading states; no console errors; no failed network calls |
 | **DB** | schema, migrations, data access, tenant filters, backfills, anything the API/UI step should persist | rows written or changed as expected; tenant key set; nothing written for another tenant; migration recorded; no unintended rows |
 
+Where `test-specs.md` gives its test cases a `Level`, every case marked `e2e` or `manual` is a
+planned check: place it under API, UI or DB, whichever proves it, and keep its id (e.g.
+`INSP-TC-014`). The report cites that id in its `Covers` column. Like any planned check, one that
+does not run counts against the gate (section 5).
+
 Show the plan as a table — level, why, the checks, the target URL, the driver (for UI) — plus
 anything that will **not** be checked and why. Then **ask once**: run as proposed, or edit (add or
 drop a level or check, change the driver). A change with no runtime surface (docs only, a comment, a

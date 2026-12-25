@@ -182,6 +182,7 @@ An un-customised file is inert and safe: nothing blocks and nothing warns.
 | Design tokens | `DESIGN_TOKEN_CHECK`, `DESIGN_TOKEN_DOC`, `DESIGN_TOKEN_EXEMPT_GLOBS` |
 | TDD nudge | `TDD_CHECK`, `TEST_FILE_PATTERNS`, `TDD_EXEMPT_GLOBS` |
 | Suppression guard | `SUPPRESSION_CHECK`, `SUPPRESSION_PATTERNS`, `TEST_ASSERTION_PATTERNS` |
+| Traceability | `TRACEABILITY_CHECK` |
 | Runtime verification guard | `E2E_FORBIDDEN_HOSTS` |
 
 Warnings are non-blocking. They go to stderr and also to Claude, as `additionalContext` JSON:
@@ -204,7 +205,8 @@ One command that measures the change and prints PASS or FAIL with the numbers, s
 | CRAP | `CRAP_MAX` | The same, for complexity² × (1 − coverage)³ + complexity: complex code without tests. A touched function already over it also fails when a line the change touched in it is untested |
 | Suppressions | `SUPPRESSION_CHECK` | `block` mode and the change adds one; `warn` lists them |
 | Removed tests | `SUPPRESSION_CHECK`, `TEST_ASSERTION_PATTERNS` | `block` mode and the change deletes or rewrites a test case or assertion without re-adding it elsewhere; `warn` lists them |
-| Gate config | Always on | When a check would run blind: no suppression or assertion pattern compiles, a value is set only on a `hooks.env` line the gate cannot read and no base value applies, a build, lint or test command changed HEAD, the changed files or what git reads beside them, or the change edits a `.gitattributes` together with source or test files on a git older than 2.40 (which cannot read the base commit's attributes instead; a `.gitattributes` change on its own is a WARN). Otherwise it warns with every `hooks.env` line the change alters, every `.gitattributes` it edits, and every edit to the gate's own scripts and hooks, since loosening the gate needs the user's words. The gate also reads the base commit's `hooks.env` and keeps the stricter limits (`COVERAGE_MIN`, `COMPLEXITY_MAX`, `CRAP_MAX`), suppression mode and patterns, and file lists (`SOURCE_GLOBS` may only grow; `TEST_FILE_PATTERNS` and `COVERAGE_EXEMPT_GLOBS` are the base's once its gate is configured), so a change cannot loosen those for itself. Other changes (a gate command, `PACKAGE_DIRS`, `MUTATION_GLOBS`, the scripts, hooks and `.claude/settings.json`) take effect at once and are only listed: the reviewer and the person approving judge them |
+| Traceability | `TRACEABILITY_CHECK`, `TEST_FILE_PATTERNS` (needs python 3) | `fail` mode and, in a feature folder the change touches, an acceptance criterion in `user-stories.md` has no test case in the coverage matrix of `test-specs.md` (or `none` with no reason), or a unit, integration or component test case's id is in no test file; `warn` lists the gaps. Run by `traceability.py`, which `/qa` also runs on a new test spec |
+| Gate config | Always on | When a check would run blind: no suppression or assertion pattern compiles, a value is set only on a `hooks.env` line the gate cannot read and no base value applies, a build, lint or test command changed HEAD, the changed files or what git reads beside them, or the change edits a `.gitattributes` together with source or test files on a git older than 2.40 (which cannot read the base commit's attributes instead; a `.gitattributes` change on its own is a WARN). Otherwise it warns with every `hooks.env` line the change alters, every `.gitattributes` it edits, and every edit to the gate's own scripts and hooks, since loosening the gate needs the user's words. The gate also reads the base commit's `hooks.env` and keeps the stricter limits (`COVERAGE_MIN`, `COMPLEXITY_MAX`, `CRAP_MAX`), suppression mode and patterns, traceability mode, and file lists (`SOURCE_GLOBS` may only grow; `TEST_FILE_PATTERNS` and `COVERAGE_EXEMPT_GLOBS` are the base's once its gate is configured), so a change cannot loosen those for itself. Other changes (a gate command, `PACKAGE_DIRS`, `MUTATION_GLOBS`, the scripts, hooks and `.claude/settings.json`) take effect at once and are only listed: the reviewer and the person approving judge them |
 | Mutation | `MUTATION_CMD`, `MUTATION_GLOBS`, with `--mutation` | The mutation tool's own threshold is missed, on the changed files `MUTATION_GLOBS` matches |
 
 The ratchet keeps legacy code workable: a touched function over a limit whose complexity did not
@@ -325,8 +327,8 @@ Output shapes every agent fills in, so artifacts look the same across people and
 | `artifact-header.md` | The branded header prepended to every generated deliverable (not `STATE.md`, `deploy-notes.md` or the deployment guide) |
 | `technical-spec.md` | The spec approved at the first gate |
 | `design-spec.md` | Design decisions, Artifact URL and approved version |
-| `user-story.md` | Story format with acceptance criteria |
-| `test-plan.md` | Test specification structure |
+| `user-story.md` | Story format with numbered acceptance criteria (`US-1`, `AC-1.1`) |
+| `test-plan.md` | Test specification structure: test id prefix, coverage matrix (criterion → test case), test cases with a level |
 | `security-report.md` | Findings with severity |
 | `pr-description.md` | Pull/merge request body |
 | `e2e-report.md` | Runtime verification results: plan, environment, API / UI / DB checks with PASS / FAIL / NOT RUN, and evidence |

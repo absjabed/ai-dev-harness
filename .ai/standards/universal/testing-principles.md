@@ -28,6 +28,11 @@ level where it's cheapest to test thoroughly.
 `"it should <expected behavior> when <condition>"`. The name describes the guarantee, not the
 mechanics.
 
+Where the feature's test spec gives its test cases prefixed ids (e.g. `INSP-TC-001`), a test that
+implements one of those cases carries the case's id, written exactly as in the spec: in the test's
+display name (`"INSP-TC-001 returns 409 when the record already exists"`), or in a comment
+directly above the test where the framework's test names cannot hold a hyphen.
+
 ## Hygiene
 
 - **Never skip flaky tests** — fix the flake or delete the test. A skipped test is a lie about

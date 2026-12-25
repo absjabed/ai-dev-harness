@@ -173,6 +173,7 @@ it. See <a href="index.html#gate">Quality gate</a> in the guide for how it runs.
 <tr><td>Coverage of changed lines only, with a minimum</td><td class="src">Diff-coverage practice</td><td>Gate <code>coverage</code> check</td></tr>
 <tr><td>Mutation testing scoped to the changed files</td><td class="src">Mutation testing (Stryker, mutmut)</td><td>Gate <code>mutation</code> check, <code>{each:&hellip;}</code> placeholder</td></tr>
 <tr><td>Never weaken a check: no added suppressions, no removed or rewritten tests without a stated reason</td><td class="src">Clean Code professionalism</td><td><code>SUPPRESSION_CHECK</code>, gate <code>suppressions</code> and <code>test-removal</code> checks</td></tr>
+<tr><td>Requirements traceability: every acceptance criterion maps to a test case, and every automated test case to a test</td><td class="src">Requirements traceability matrix practice</td><td><code>TRACEABILITY_CHECK</code>, gate <code>traceability</code> check, the coverage matrix in <code>.ai/templates/test-plan.md</code></td></tr>
 <tr><td>Tighten the gate freely; loosen it only with the user's words and a <code>decisions.md</code> entry</td><td class="src">Harness rule</td><td><code>.ai/workflows/harness-improvement.md</code>, invariant 5</td></tr>
 </tbody>
 </table>
